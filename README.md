@@ -4,7 +4,7 @@ New projects, agent-ready from the first commit.
 
 `agent-ready` creates a project from scratch with the official tools for its stack (Android, KMP, Svelte, React, …) and layers on an AI harness made for that stack: AGENTS.md, a `docs/` tree, skills, hooks, a single check script and CI. Every project follows the same core rules.
 
-It is built for **one developer** working in supervised sessions: you own the spec, the agent builds one feature at a time, and you understand every change before it is committed. See [ADR 0007](docs/decisions/0007-solo-developer-understanding-first.md).
+It is built for **one developer** working in sessions: the agent takes one feature at a time from an approved spec to a verified commit. See [ADR 0007](docs/decisions/0007-feature-tracking.md).
 
 > **Status:** early design. Decisions are being recorded in [`docs/decisions/`](docs/decisions/index.md). The research behind them is in [`docs/research/ai-harness.md`](docs/research/ai-harness.md).
 
