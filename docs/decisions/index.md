@@ -8,3 +8,4 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0002](0002-distribution.md) | Distribute as a Claude Code plugin marketplace | Accepted |
 | [0003](0003-update-strategy.md) | How generated projects get harness updates | Accepted |
 | [0004](0004-agents-md-template.md) | AGENTS.md template for generated projects | Accepted |
+| [0005](0005-docs-tree.md) | Starting docs tree for generated projects | Accepted |
