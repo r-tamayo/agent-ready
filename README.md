@@ -15,3 +15,7 @@ New projects, agent-ready from the first commit.
 ```
 
 Other agents (Codex, Cursor, Gemini, …) can use the skills through the open Agent Skills format (`npx skills add r-tamayo/agent-ready`) and the generated `AGENTS.md`. See [ADR 0002](docs/decisions/0002-agent-scope.md).
+
+## License
+
+[MIT](LICENSE). Files that agent-ready writes into a generated project (templates, AGENTS.md, docs, scripts, CI) belong to that project: use them under whatever license the project chooses, with no attribution required.
