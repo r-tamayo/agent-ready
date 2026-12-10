@@ -10,3 +10,5 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0004](0004-agents-md-template.md) | AGENTS.md template for generated projects | Accepted |
 | [0005](0005-docs-tree.md) | Starting docs tree for generated projects | Accepted |
 | [0006](0006-hooks-and-permissions.md) | v1 hooks and permission rules | Accepted |
+| [0007](0007-solo-developer-understanding-first.md) | Built for one developer, understanding first | Accepted |
+| [0008](0008-feature-tracking.md) | Feature tracking: specs, not features.json | Accepted |
