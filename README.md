@@ -14,7 +14,7 @@ New projects, agent-ready from the first commit.
 /core:new-project
 ```
 
-Other agents (Codex, Cursor, Gemini, …) can use the skills through the open Agent Skills format (`npx skills add r-tamayo/agent-ready`) and the generated `AGENTS.md`. See [ADR 0002](docs/decisions/0002-agent-scope.md).
+Other agents (Codex, Cursor, Gemini, …) can use the skills through the open Agent Skills format (`npx skills add r-tamayo/agent-ready`) and the generated `AGENTS.md`. See [ADR 0001](docs/decisions/0001-agent-scope.md).
 
 ## License
 

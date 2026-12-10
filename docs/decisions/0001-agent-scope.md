@@ -1,4 +1,4 @@
-# 0002. Claude Code first, portable where it's free
+# 0001. Claude Code first, portable where it's free
 
 - **Status:** Accepted (2026-12-10)
 - **Answers:** section 12, question A2

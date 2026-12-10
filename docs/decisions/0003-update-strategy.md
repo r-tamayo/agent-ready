@@ -1,4 +1,4 @@
-# 0004. How generated projects get harness updates
+# 0003. How generated projects get harness updates
 
 - **Status:** Accepted (2026-12-10)
 - **Answers:** section 12, question C11 (decided early because it shapes the layout)
