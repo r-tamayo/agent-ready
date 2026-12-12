@@ -13,3 +13,4 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0007](0007-feature-tracking.md) | Feature tracking: specs, not features.json | Accepted |
 | [0008](0008-reviewer.md) | Reviewer: read-only subagent in /feature | Accepted |
 | [0009](0009-stacks-presets-integrations.md) | Stacks, presets and integrations | Accepted |
+| [0010](0010-android-preset.md) | Android stack: scaffold and recommended preset | Accepted |
