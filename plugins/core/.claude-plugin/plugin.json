@@ -1,0 +1,13 @@
+{
+  "name": "core",
+  "version": "0.1.0",
+  "description": "agent-ready core harness: project creation, feature workflow, reviewer, retro and harness updates.",
+  "author": {
+    "name": "r-tamayo",
+    "url": "https://github.com/r-tamayo"
+  },
+  "homepage": "https://github.com/r-tamayo/agent-ready",
+  "repository": "https://github.com/r-tamayo/agent-ready",
+  "license": "MIT",
+  "keywords": ["harness", "scaffold", "agents-md", "android"]
+}

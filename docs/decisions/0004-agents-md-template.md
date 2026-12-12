@@ -19,7 +19,7 @@ Every generated project gets an `AGENTS.md` with these sections, in this order:
 
 - **Length:** target 100 lines, hard cap 150, enforced by a CI check.
 - **Budget:** core ≈ 40 lines; each module fragment ≤ 25 lines.
-- **Merging:** module fragments sit between marker comments (`<!-- agent-ready:<module>:begin -->` / `end`), so `/harness-update` can tell template lines from project edits. Text outside markers is never touched by tooling.
+- **Merging:** the core template has one slot per section (`<!-- agent-ready:slot <section> -->`). Each module's lines for that section go right after the slot, between `<!-- agent-ready:<module>:<section>:begin -->` and `end` markers, so `/harness-update` can tell template lines from project edits. Text outside markers is never touched by tooling.
 - **CLAUDE.md** is `@AGENTS.md` plus Claude-only notes (usually none).
 
 ## Why

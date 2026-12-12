@@ -1,0 +1,17 @@
+{
+  "name": "agent-ready",
+  "owner": {
+    "name": "r-tamayo",
+    "url": "https://github.com/r-tamayo"
+  },
+  "metadata": {
+    "description": "New projects, agent-ready from the first commit: official scaffolders plus an AI harness made for each stack."
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./plugins/core",
+      "description": "Core harness: project creation, feature workflow, reviewer, retro and harness updates."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ Creates a project from scratch with the official tools for its stack and layers 
 - `./scripts/check.sh`: **the one check** (typecheck, unit tests, docs check). Run it before saying a task is done; CI runs the same.
 - `node --test scripts/src/<name>.test.ts`: run one test file.
 - `node scripts/src/docs-check.ts`: links, docs reachability, AGENTS.md budget.
+- `npm run build`: bundles scripts into `plugins/core/dist/` (commit the result; CI fails on stale bundles).
 
 ## Map
 
@@ -15,7 +16,7 @@ Creates a project from scratch with the official tools for its stack and layers 
 - `docs/decisions/`: ADRs. **Read the relevant ADR before changing how something works.** 0009 (stacks, presets, integrations) and 0004–0006 (what generated projects get) shape most code.
 - `docs/research/ai-harness.md`: background evidence; don't edit, cite it.
 - `scripts/src/`: TypeScript scripts, the deterministic "hands" (ADR 0011). Tests sit next to the source as `*.test.ts`.
-- `plugins/` (coming): `core/` and `stack-*` modules; `.claude-plugin/marketplace.json` lists them.
+- `.claude-plugin/marketplace.json`: lists the plugins. `plugins/core/`: manifest, `agents/reviewer.md`, `dist/` bundles, and `templates/` (files copied into generated projects, with `agent-ready:slot` markers where modules add lines). `plugins/stack-*` (coming): one per stack.
 
 ## Workflow
 

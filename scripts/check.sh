@@ -15,4 +15,10 @@ echo "== unit tests"
 node --test --test-reporter=dot "scripts/src/**/*.test.ts"
 echo "== docs"
 node scripts/src/docs-check.ts .
+echo "== bundles"
+npm run -s build
+if [ -n "${CI:-}" ] && ! git diff --quiet -- plugins/core/dist; then
+  echo "check: bundles in plugins/core/dist are out of date. Fix: run 'npm run build' and commit the result." >&2
+  exit 1
+fi
 echo "check: ok"

@@ -11,7 +11,8 @@
     "check": "./scripts/check.sh",
     "test": "node --test \"scripts/src/**/*.test.ts\"",
     "typecheck": "tsc",
-    "docs-check": "node scripts/src/docs-check.ts"
+    "docs-check": "node scripts/src/docs-check.ts",
+    "build": "node scripts/src/build.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

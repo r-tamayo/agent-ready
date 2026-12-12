@@ -1,0 +1,89 @@
+// Static checks on the marketplace, plugins and project templates (ADR 0015, layer 2).
+
+import assert from "node:assert/strict";
+import { accessSync, constants, existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+
+const ROOT = new URL("../../", import.meta.url).pathname;
+const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
+const readJson = (path: string) => JSON.parse(read(path)) as Record<string, unknown>;
+const TEMPLATES = "plugins/core/templates";
+
+interface MarketplaceEntry {
+  name: string;
+  source: string;
+}
+
+describe("marketplace", () => {
+  const marketplace = readJson(".claude-plugin/marketplace.json") as { name: string; plugins: MarketplaceEntry[] };
+
+  it("is named agent-ready", () => assert.equal(marketplace.name, "agent-ready"));
+
+  for (const entry of marketplace.plugins) {
+    it(`plugin "${entry.name}" has a manifest with the same name and a semver version`, () => {
+      assert.match(entry.source, /^\.\/plugins\/[a-z0-9-]+$/, "relative ./plugins/<name> source");
+      const manifest = readJson(join(entry.source, ".claude-plugin/plugin.json"));
+      assert.equal(manifest.name, entry.name);
+      assert.match(String(manifest.version), /^\d+\.\d+\.\d+$/);
+    });
+  }
+});
+
+describe("reviewer agent", () => {
+  it("is read-only", () => {
+    const frontmatter = read("plugins/core/agents/reviewer.md").split("---")[1] ?? "";
+    const tools = frontmatter.match(/^tools:\s*(.+)$/m)?.[1]?.split(",").map((t) => t.trim());
+    assert.deepEqual(tools, ["Read", "Grep", "Glob"]);
+  });
+});
+
+describe("project templates", () => {
+  const slots: Record<string, string[]> = {
+    "AGENTS.md": ["commands", "map", "never", "ask-first", "conventions"],
+    "ARCHITECTURE.md": ["architecture"],
+    "scripts/check.sh": ["check"],
+    "scripts/format.sh": ["format"],
+    ".github/workflows/ci.yml": ["ci-setup"],
+  };
+
+  for (const [file, expected] of Object.entries(slots)) {
+    it(`${file} has exactly the slots ${expected.join(", ")}`, () => {
+      const found = [...read(join(TEMPLATES, file)).matchAll(/agent-ready:slot ([a-z-]+)/g)].map((m) => m[1]);
+      assert.deepEqual(found, expected);
+    });
+  }
+
+  it("core AGENTS.md stays within its budget (≤ 45 lines, leaving room for modules)", () => {
+    const lines = read(join(TEMPLATES, "AGENTS.md")).trimEnd().split("\n").length;
+    assert.ok(lines <= 45, `core AGENTS.md has ${lines} lines`);
+  });
+
+  it("settings.json parses and wires both hooks to existing scripts", () => {
+    const settings = readJson(join(TEMPLATES, ".claude/settings.json")) as {
+      hooks: Record<string, { hooks: { command: string }[] }[]>;
+    };
+    for (const event of ["PostToolUse", "Stop"]) {
+      const command = settings.hooks[event]?.[0]?.hooks[0]?.command ?? "";
+      const script = command.replace(/^"\$CLAUDE_PROJECT_DIR"\//, "");
+      assert.ok(existsSync(join(ROOT, TEMPLATES, script)), `${event} hook script ${script} exists`);
+    }
+  });
+
+  for (const script of [
+    "scripts/check.sh",
+    "scripts/format.sh",
+    ".harness/hooks/format-on-edit.sh",
+    ".harness/hooks/stop-until-green.sh",
+  ]) {
+    it(`${script} is executable`, () => {
+      assert.doesNotThrow(() => accessSync(join(ROOT, TEMPLATES, script), constants.X_OK));
+    });
+  }
+});
+
+describe("bundles", () => {
+  it("docs-check bundle exists", () => {
+    assert.ok(existsSync(join(ROOT, "plugins/core/dist/docs-check.js")), "run npm run build");
+  });
+});
