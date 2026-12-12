@@ -19,3 +19,4 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0013](0013-risk-tiers.md) | Risk tiers | Accepted |
 | [0014](0014-measurement.md) | Measurement from git history | Accepted |
 | [0015](0015-harness-testing.md) | Testing the harness | Accepted |
+| [0016](0016-pruning.md) | Pruning on triggers | Accepted |
