@@ -16,3 +16,4 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0010](0010-android-preset.md) | Android stack: scaffold and recommended preset | Accepted |
 | [0011](0011-script-language.md) | Deterministic scripts in TypeScript on Node | Accepted |
 | [0012](0012-android-skills.md) | Official skills for Android projects | Accepted |
+| [0013](0013-risk-tiers.md) | Risk tiers | Accepted |
