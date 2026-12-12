@@ -19,7 +19,7 @@ docs/
 ```
 
 - **Specs carry their plan.** Each spec has a header `status: draft | approved | in-progress | done` and ends with a checklist plan. There is no `docs/plans/` folder; add one later only if specs prove too small for plans.
-- **Docs check.** `check.sh` (and so CI) fails on a broken relative link in `docs/`, `AGENTS.md` or `ARCHITECTURE.md`, or on a file in `docs/` that `docs/index.md` doesn't list.
+- **Docs check.** `check.sh` (and so CI) fails on a broken relative link in `docs/`, `AGENTS.md` or `ARCHITECTURE.md`, or on a file in `docs/` that isn't reachable by links from `docs/index.md` (directly or through a folder `index.md`).
 
 ## Why
 
