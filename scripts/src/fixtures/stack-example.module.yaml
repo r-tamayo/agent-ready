@@ -1,0 +1,48 @@
+# A complete, valid stack module used by the unit tests. Real modules live in plugins/stack-*/.
+name: stack-example
+kind: stack
+label: Example
+version: 0.1.0
+
+requires:
+  - check: node --version
+    fix: "Install Node 22.18 or newer"
+
+questions:
+  - { id: name, ask: "App name?", example: "My App" }
+  - { id: package_id, ask: "Package id?", example: com.you.myapp }
+  - { id: min_sdk, ask: "Min SDK?", default: "26" }
+
+fixed:
+  - Kotlin, Gradle KTS, version catalog
+
+capabilities:
+  - id: di
+    tier: choice
+    ask: "Dependency injection?"
+    options:
+      - id: koin
+        label: "Koin"
+        skills:
+          - { name: koin-setup, install: [echo, koin], pin: 0123456789abcdef0123456789abcdef01234567 }
+      - { id: hilt, label: "Hilt" }
+  - id: database
+    tier: optional
+    ask: "Local database?"
+    options:
+      - { id: room, label: "Room 3" }
+      - { id: none, label: "None for now" }
+
+presets:
+  recommended: { di: koin, database: room }
+
+scaffold:
+  run: [example, create, "--name={{name}}", "--id={{package_id}}", "--min-sdk={{ min_sdk }}", "--output={{dir}}"]
+
+skills:
+  - { name: example-cli, install: [echo, cli], pin: 0123456789abcdef0123456789abcdef01234567 }
+
+permissions: { deny: ["Read(local.properties)"], ask: [] }
+gitignore: [local.properties]
+risk:
+  high: ["**/AndroidManifest.xml"]
