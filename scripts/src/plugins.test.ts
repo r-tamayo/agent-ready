@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { copyFiles } from "./merge.ts";
 import { readEntries } from "./settings.ts";
+import { writeRiskFile } from "./risk-tier.ts";
+import { execFileSync } from "node:child_process";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -99,6 +101,21 @@ describe("bundles", () => {
       assert.ok(existsSync(join(ROOT, `plugins/core/dist/${name}.js`)), "run npm run build");
     });
   }
+
+  it("docs-check bundle runs on its own", () => {
+    const project = mkdtempSync(join(tmpdir(), "bundle-"));
+    const out = execFileSync("node", [join(ROOT, "plugins/core/dist/docs-check.js"), project], { encoding: "utf8" });
+    assert.match(out, /docs check: ok/);
+  });
+
+  it("risk-tier bundle runs on its own", () => {
+    const project = mkdtempSync(join(tmpdir(), "bundle-"));
+    execFileSync("git", ["init", "-q"], { cwd: project });
+    writeRiskFile(project, [{ id: "core", high: [".github/workflows/**"], low: ["**/*.md"] }]);
+    const out = execFileSync("node", [join(ROOT, "plugins/core/dist/risk-tier.js"), "--dir", project, "--json"], { encoding: "utf8" });
+    // The new risk.yaml itself is the only change, and it matches neither list: medium.
+    assert.deepEqual(JSON.parse(out), { tier: "medium", files: [{ path: ".harness/risk.yaml", tier: "medium" }] });
+  });
 });
 
 describe("core gitignore entries", () => {
