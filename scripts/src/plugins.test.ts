@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { copyFiles } from "./merge.ts";
+import { readEntries } from "./settings.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -95,5 +96,12 @@ describe("core template variables", () => {
 describe("bundles", () => {
   it("docs-check bundle exists", () => {
     assert.ok(existsSync(join(ROOT, "plugins/core/dist/docs-check.js")), "run npm run build");
+  });
+});
+
+describe("core gitignore entries", () => {
+  it("lists .agent/scratch/ and lives outside templates/", () => {
+    assert.deepEqual(readEntries(join(ROOT, "plugins/core/gitignore-entries")), [".agent/scratch/"]);
+    assert.ok(!existsSync(join(ROOT, TEMPLATES, "gitignore")));
   });
 });

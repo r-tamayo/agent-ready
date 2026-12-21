@@ -1,0 +1,2 @@
+# Patterns the core adds to every project's .gitignore (merged by scripts/src/settings.ts).
+.agent/scratch/
