@@ -101,6 +101,13 @@ describe("validateModule", () => {
     assert.match(errors, /version: "1\.0" is not semver/);
   });
 
+  it("reads risk.high and risk.low, and rejects other tiers", () => {
+    assert.deepEqual(loadModule(FIXTURE).module?.risk, { high: ["**/AndroidManifest.xml"], low: ["**/src/test/**"] });
+    const raw = valid();
+    raw.risk.medium = ["src/**"];
+    assert.match(errorsFor(raw).join("\n"), /risk\.medium: unknown tier/);
+  });
+
   it("reports YAML syntax errors with a fix", () => {
     const { errors } = validateModule(undefined, "m.yaml");
     assert.match(errors[0]!, /not a YAML mapping/);

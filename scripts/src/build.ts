@@ -6,6 +6,7 @@ import { build } from "esbuild";
 
 export const ENTRY_POINTS: Record<string, string> = {
   "docs-check": "scripts/src/docs-check.ts",
+  "risk-tier": "scripts/src/risk-tier.ts",
 };
 
 export const OUT_DIR = "plugins/core/dist";

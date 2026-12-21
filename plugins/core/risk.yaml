@@ -1,0 +1,10 @@
+# Core risk patterns (ADR 0013), merged with each module's risk lists into the
+# project's .harness/risk.yaml.
+high:
+  - ".github/workflows/**"
+  - ".claude/settings.json"
+  - ".harness/**"
+  - "scripts/check.sh"
+  - "package.json"
+low:
+  - "**/*.md"

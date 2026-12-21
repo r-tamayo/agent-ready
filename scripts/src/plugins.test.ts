@@ -94,9 +94,11 @@ describe("core template variables", () => {
 });
 
 describe("bundles", () => {
-  it("docs-check bundle exists", () => {
-    assert.ok(existsSync(join(ROOT, "plugins/core/dist/docs-check.js")), "run npm run build");
-  });
+  for (const name of ["docs-check", "risk-tier"]) {
+    it(`${name} bundle exists`, () => {
+      assert.ok(existsSync(join(ROOT, `plugins/core/dist/${name}.js`)), "run npm run build");
+    });
+  }
 });
 
 describe("core gitignore entries", () => {

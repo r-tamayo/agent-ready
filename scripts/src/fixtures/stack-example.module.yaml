@@ -46,3 +46,4 @@ permissions: { deny: ["Read(local.properties)"], ask: [] }
 gitignore: [local.properties]
 risk:
   high: ["**/AndroidManifest.xml"]
+  low: ["**/src/test/**"]

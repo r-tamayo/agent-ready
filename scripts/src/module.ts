@@ -52,7 +52,7 @@ export interface Module {
   skills: Skill[];
   permissions: { deny: string[]; ask: string[] };
   gitignore: string[];
-  risk: { high: string[] };
+  risk: { high: string[]; low: string[] };
 }
 
 /** Variables every scaffold command may use besides the module's own question ids. */
@@ -267,12 +267,19 @@ export function validateModule(raw: unknown, file: string): ValidationResult {
     return undefined;
   });
 
-  const risk = { high: [] as string[] };
+  const risk = { high: [] as string[], low: [] as string[] };
   if (raw.risk !== undefined) {
-    if (!isObject(raw.risk) || !isStringArray(raw.risk.high ?? [])) {
-      err("risk.high", "not a list of path patterns", 'use globs like "**/AndroidManifest.xml"');
+    if (!isObject(raw.risk)) {
+      err("risk", "not a mapping", "use `{ high: [...], low: [...] }`");
     } else {
-      risk.high = (raw.risk.high as string[] | undefined) ?? [];
+      for (const key of Object.keys(raw.risk)) {
+        if (key !== "high" && key !== "low") err(`risk.${key}`, "unknown tier", "use high or low (medium is everything else)");
+      }
+      for (const key of ["high", "low"] as const) {
+        const value = raw.risk[key] ?? [];
+        if (!isStringArray(value)) err(`risk.${key}`, "not a list of path patterns", 'use globs like "**/AndroidManifest.xml"');
+        else risk[key] = value;
+      }
     }
   }
 

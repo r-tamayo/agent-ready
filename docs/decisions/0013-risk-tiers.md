@@ -16,8 +16,10 @@ Each change gets a tier: the **higher** of the spec's `risk:` field and the tier
 **High-risk path patterns** come from three places:
 
 - **core:** `.github/workflows/**`, `.claude/settings.json`, dependency catalogs (`gradle/libs.versions.toml`, `package.json`)
-- **stack modules:** declared in `module.yaml` under `risk.high` (Android: `**/AndroidManifest.xml`, `**/database/**`, migrations, `proguard-rules.pro`, signing config)
+- **stack modules:** declared in `module.yaml` under `risk.high` and `risk.low` (Android: `**/AndroidManifest.xml`, `**/database/**`, migrations, `proguard-rules.pro`, signing config)
 - **integrations:** added by `/add <integration>` (e.g. `supabase/migrations/**`, policy files)
+
+The patterns are merged at creation into the project-owned `.harness/risk.yaml` (`high:` and `low:` lists, each line labelled with the layer it came from). The developer may add paths there. A change is **low** only when every touched file matches `low`; **high** when any file matches `high`; otherwise **medium**. If the tier can't be computed (for example `risk.yaml` is missing), the script reports why and falls back to **high**.
 
 The developer can always override a tier ("treat as low"); the override is logged in `docs/progress.md`. Tiers decide how many stops the flow makes; they never block work.
 
