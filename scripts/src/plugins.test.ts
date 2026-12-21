@@ -1,9 +1,11 @@
 // Static checks on the marketplace, plugins and project templates (ADR 0015, layer 2).
 
 import assert from "node:assert/strict";
-import { accessSync, constants, existsSync, readFileSync } from "node:fs";
+import { accessSync, constants, existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+import { copyFiles } from "./merge.ts";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -80,6 +82,14 @@ describe("project templates", () => {
       assert.doesNotThrow(() => accessSync(join(ROOT, TEMPLATES, script), constants.X_OK));
     });
   }
+});
+
+describe("core template variables", () => {
+  it("templates use only the variables /new-project provides", () => {
+    const vars = { project_name: "App", description: "An app.", stack_label: "Android", date: "2026-01-01" };
+    const project = mkdtempSync(join(tmpdir(), "core-templates-"));
+    assert.doesNotThrow(() => copyFiles(join(ROOT, TEMPLATES), project, vars));
+  });
 });
 
 describe("bundles", () => {
