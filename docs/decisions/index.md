@@ -20,3 +20,4 @@ One file per decision: `NNNN-<title>.md`. Status is Accepted, Superseded by NNNN
 | [0014](0014-measurement.md) | Measurement from git history | Accepted |
 | [0015](0015-harness-testing.md) | Testing the harness | Accepted |
 | [0016](0016-pruning.md) | Pruning on triggers | Accepted |
+| [0017](0017-laravel-preset.md) | Laravel stack: scaffold and recommended preset | Accepted |
