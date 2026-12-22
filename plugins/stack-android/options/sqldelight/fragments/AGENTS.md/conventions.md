@@ -1,0 +1,2 @@
+- SQL lives in `.sq` files under `src/main/sqldelight`. Queries are read as `Flow` through the `coroutines-extensions` artifact.
+- A schema change needs a migration named after the version it upgrades from (`1.sqm` goes from 1 to 2). `./gradlew verifySqlDelightMigration` must pass.

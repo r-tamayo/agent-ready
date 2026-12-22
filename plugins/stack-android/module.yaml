@@ -124,6 +124,8 @@ risk:
   high:
     - "**/AndroidManifest.xml"
     - "**/database/**"
+    - "**/schemas/**"
+    - "**/sqldelight/**"
     - "**/proguard-rules.pro"
     - "**/*.gradle.kts"
     - "gradle/libs.versions.toml"

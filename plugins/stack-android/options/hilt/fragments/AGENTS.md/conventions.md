@@ -1,0 +1,2 @@
+- Hilt runs through KSP. Inject through constructors with `@Inject`; ViewModels use `@HiltViewModel` and screens get them with `hiltViewModel()`.
+- Bind interfaces with `@Binds`. Use `@Provides` only for types this project doesn't own.

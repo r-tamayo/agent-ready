@@ -2,4 +2,4 @@
 - A ViewModel exposes one immutable `uiState: StateFlow`. It never holds a `Context` and never sends one-off events to the UI; the result of an event is a new state.
 - User-visible text goes in `strings.xml`. Images load with Coil. Background work that must survive the app closing uses WorkManager.
 - Tests use fakes, not mocks. Flows are tested with Turbine.
-- The `testing-setup` skill proposes a full test stack. Keep this project's DI and test tools; don't add Hilt, JaCoCo, Robolectric or Dropshots because it says so.
+- The `testing-setup` skill proposes a full test stack. Keep this project's DI and test tools; don't add another DI library, JaCoCo, Robolectric or Dropshots because it says so.

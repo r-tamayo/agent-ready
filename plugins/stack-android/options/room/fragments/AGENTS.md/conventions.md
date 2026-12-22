@@ -1,0 +1,2 @@
+- Room is version 3: package `androidx.room3`, with `SQLiteConnection` instead of `SupportSQLiteDatabase`. DAO functions are `suspend` or return `Flow`.
+- A schema change needs all of: a higher database version, the exported schema committed in `schemas/`, a migration, and a `MigrationTestHelper` test.

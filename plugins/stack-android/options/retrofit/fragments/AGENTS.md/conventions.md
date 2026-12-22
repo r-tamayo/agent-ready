@@ -1,0 +1,2 @@
+- One shared `OkHttpClient` (with a `callTimeout`) and one `Retrofit`. Service functions are `suspend` and parse with the kotlinx.serialization converter.
+- Repositories turn `HttpException` and `IOException` into the app's own error types; Retrofit types stay in the network code. Test it with MockWebServer.

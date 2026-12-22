@@ -1,0 +1,1 @@
+- `maestro test .maestro/`: end-to-end flows, on a running device or emulator with the app installed. Run it before saying a feature is finished; it isn't part of `check.sh`.

@@ -1,0 +1,1 @@
+- Background work is a `CoroutineWorker`, started with `enqueueUniqueWork`. It may run more than once, so running it twice must give the same result.

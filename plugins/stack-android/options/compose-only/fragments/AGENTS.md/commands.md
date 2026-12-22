@@ -1,0 +1,1 @@
+- `./gradlew connectedDebugAndroidTest`: Compose UI tests, on a running device or emulator. Run it before saying a feature is finished; it isn't part of `check.sh`.

@@ -1,0 +1,2 @@
+- One shared Ktor `HttpClient`, with `HttpTimeout` installed and `expectSuccess = true` (by default Ktor doesn't throw on error statuses).
+- Repositories turn network errors into the app's own error types; Ktor types stay in the network code. Test it with `MockEngine`.

@@ -20,7 +20,7 @@ Everything the template provides, plus: KSP only (never kapt), detekt + ktlint, 
 | Capability | Recommended | Step-by-step alternatives |
 |---|---|---|
 | Structure | Feature modules: `app`, `core:*`, `feature:*`, with Gradle convention plugins | single `:app` module |
-| DI | Koin with the Koin compiler plugin (build-time graph checks) | Hilt |
+| DI | Koin annotations with the Koin compiler plugin (build-time graph checks) | Hilt |
 | Local DB | Room 3 | SQLDelight · none |
 | Network | Ktor client | Retrofit · none |
 | E2E | Maestro | Compose UI tests only |
@@ -36,7 +36,7 @@ Splits the template into feature modules with convention plugins, wires Koin, Ro
 
 ## Why
 
-- **Koin:** simple, Kotlin-first and multiplatform; its compiler plugin (2026) removed its main weakness, runtime-only graph errors. Hilt stays available as the official Google option.
+- **Koin:** simple, Kotlin-first and multiplatform; its compiler plugin (2026) removed its main weakness, runtime-only graph errors. Annotations rather than the DSL, as Koin's own setup skill recommends for new projects: definitions are discovered across Gradle modules. Hilt stays available as the official Google option.
 - **Room 3:** official, stable since July 2026, multiplatform, coroutine-first, KSP-only.
 - **Ktor:** pairs with a Kotlin-first, Koin-based stack and works in KMP; Retrofit remains the classic alternative.
 - **Maestro over Journeys:** Maestro flows are plain files that run the same way every time, so they work as a pass/fail check. Journeys has an AI agent interpret the steps on every run, which suits exploration, not a gate.

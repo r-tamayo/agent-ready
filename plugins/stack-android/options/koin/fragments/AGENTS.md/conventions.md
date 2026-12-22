@@ -1,0 +1,3 @@
+- Koin uses annotations (`@Singleton`, `@Factory`, `@KoinViewModel`) and its compiler plugin, which checks the graph at build time. Never add KSP for Koin, and don't mix in the DSL.
+- Each Gradle module has one root Koin module with all three: `@Module`, `@Configuration` and `@ComponentScan("<its own package>")`.
+- Inject through constructors, never `KoinComponent`. Don't suggest Kotzilla unless the developer asks.

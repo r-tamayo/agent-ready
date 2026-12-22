@@ -6,7 +6,7 @@
 // - Whole files are copied only when missing; an existing, different file is a
 //   conflict: the proposed version goes to .agent/scratch/ for a diff, nothing is overwritten.
 
-import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, sep } from "node:path";
 
 export class MergeError extends Error {}
@@ -189,4 +189,35 @@ export function applyLayer(projectDir: string, layer: Layer, vars: Vars): ApplyR
     }
   }
   return result;
+}
+
+/**
+ * Takes a layer's lines and files out of the project. A file the developer changed
+ * is left in place and reported in `kept`.
+ */
+export function removeLayer(projectDir: string, layer: Layer, vars: Vars): { removed: string[]; kept: string[] } {
+  const removed: string[] = [];
+  const kept: string[] = [];
+  for (const fragment of collectFragments(layer.sourceDir)) {
+    const target = join(projectDir, fragment.target);
+    if (!existsSync(target)) continue;
+    const before = readFileSync(target, "utf8");
+    const after = removeBlock(before, fragment.slot, layer.block);
+    if (after === before) continue;
+    writeFileSync(target, after);
+    if (!removed.includes(fragment.target)) removed.push(fragment.target);
+  }
+  const files = join(layer.sourceDir, "files");
+  for (const source of walk(files)) {
+    const rel = posix(relative(files, source));
+    const target = join(projectDir, rel);
+    if (!existsSync(target)) continue;
+    if (readFileSync(target, "utf8") === render(readFileSync(source, "utf8"), vars, rel)) {
+      rmSync(target);
+      removed.push(rel);
+    } else {
+      kept.push(rel);
+    }
+  }
+  return { removed, kept };
 }
