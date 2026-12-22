@@ -19,9 +19,14 @@ export interface Question {
   default?: string;
 }
 
+/** An official skill: one folder of a GitHub repo at one reviewed commit (ADR 0012). */
 export interface Skill {
   name: string;
-  install: string[];
+  /** GitHub `owner/name`. */
+  repo: string;
+  /** The skill's folder inside the repo. */
+  path: string;
+  /** Full SHA of the commit that was read and approved. */
   pin: string;
 }
 
@@ -141,14 +146,21 @@ export function validateModule(raw: unknown, file: string): ValidationResult {
   });
 
   const skill = (v: unknown, path: string): Skill | undefined => {
-    if (!isObject(v) || typeof v.name !== "string" || !isStringArray(v.install) || typeof v.pin !== "string") {
-      err(path, "needs `name`, `install` (a list of words) and `pin`", "add all three");
+    if (!isObject(v) || typeof v.name !== "string" || typeof v.repo !== "string" || typeof v.path !== "string" || typeof v.pin !== "string") {
+      err(path, "needs `name`, `repo`, `path` and `pin`", "add all four as strings");
       return undefined;
+    }
+    if (!ID.test(v.name)) err(`${path}.name`, `"${v.name}" is not a valid skill name`, "use lowercase letters, digits, _ or -");
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_][A-Za-z0-9._-]*$/.test(v.repo)) {
+      err(`${path}.repo`, `"${v.repo}" is not a GitHub repo`, "write it as owner/name, e.g. android/skills");
+    }
+    if (!v.path.split("/").every((part) => /^[A-Za-z0-9_][A-Za-z0-9._-]*$/.test(part))) {
+      err(`${path}.path`, `"${v.path}" is not a folder inside the repo`, "write a relative path without .. or a leading slash, e.g. navigation/navigation-3");
     }
     if (!/^[0-9a-f]{40}$/.test(v.pin)) {
       err(`${path}.pin`, `"${v.pin}" is not a full commit SHA`, "pin the 40-character upstream commit you read (ADR 0012)");
     }
-    return { name: v.name, install: v.install, pin: v.pin };
+    return { name: v.name, repo: v.repo, path: v.path, pin: v.pin };
   };
   const skills = list<Skill>("skills", skill);
 

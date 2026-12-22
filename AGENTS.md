@@ -16,7 +16,7 @@ Creates a project from scratch with the official tools for its stack and layers 
 - `docs/decisions/`: ADRs. **Read the relevant ADR before changing how something works.** 0009 (stacks, presets, integrations) and 0004–0006 (what generated projects get) shape most code.
 - `docs/research/ai-harness.md`: background evidence; don't edit, cite it.
 - `scripts/src/`: TypeScript scripts, the deterministic "hands" (ADR 0011). Tests sit next to the source as `*.test.ts`.
-- `.claude-plugin/marketplace.json`: lists the plugins. `plugins/core/`: manifest, `agents/reviewer.md`, `dist/` bundles, `gitignore-entries`, and `templates/` (files copied into generated projects, with `agent-ready:slot` markers where modules add lines). `plugins/stack-*` (coming): one per stack.
+- `.claude-plugin/marketplace.json`: lists the plugins. `plugins/core/`: manifest, `agents/reviewer.md`, `dist/` bundles, `gitignore-entries`, and `templates/` (files copied into generated projects, with `agent-ready:slot` markers where modules add lines). `plugins/stack-*`: one per stack, described by its `module.yaml` (`stack-android` in progress).
 
 ## Workflow
 

@@ -19,9 +19,14 @@
 
 **Install and pin**
 
-- Install with `android skills add --project=. --agent=claude <skill>`, never `android init` (it installs globally into every detected agent, breaking project scope, 0009).
-- The CLI always fetches the latest skill. `module.yaml` records the upstream commit that was read and approved; `/new-project` warns when a fetched skill differs from it.
+- `module.yaml` lists each skill's official repo, folder and the commit that was read. The `install-skills` script copies that folder at that commit, plus the repo's license, into the project's `.claude/skills/`. It never overwrites a skill that differs.
+- Don't use `android skills add` for these: it always fetches the latest version, and it doesn't carry Koin's skill. Never use `android init`: it installs globally into every detected agent, breaking project scope (0009).
 - Every skill's `SKILL.md` is read before it is pinned or re-pinned.
+
+**Guard rails the AGENTS.md fragment must add** (found reading the skills, 2026-12-22)
+
+- `testing-setup` installs Hilt when it finds no DI, and suggests JaCoCo, Robolectric and Dropshots. DI is set up first, and only the test tools chosen for the project are added.
+- `koin-setup` ends by proposing Kotzilla, a third-party runtime service that needs an account. It is not proposed unless the developer asks.
 
 **Not installed**
 
@@ -35,4 +40,4 @@
 
 ## Sources
 
-[Browse Android skills](https://developer.android.com/tools/agents/android-skills/browse) · [Koin Setup skill](https://composables.com/skills/insertkoinio-koin-setup) · [Kotlin AI skills](https://kotlinlang.org/docs/kotlin-ai-skills.html). Skill list checked with Android CLI 1.1.17205650 on 2026-12-12.
+[Browse Android skills](https://developer.android.com/tools/agents/android-skills/browse) · [Koin Setup skill](https://composables.com/skills/insertkoinio-koin-setup) · [Kotlin AI skills](https://kotlinlang.org/docs/kotlin-ai-skills.html). Skill list checked with Android CLI 1.1.17205650 on 2026-12-12; skills read and pinned on 2026-12-22.

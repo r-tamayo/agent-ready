@@ -92,6 +92,19 @@ describe("validateModule", () => {
     assert.match(errorsFor(raw).join("\n"), /"main" is not a full commit SHA/);
   });
 
+  it("requires each skill's repo and folder, and rejects paths that leave the repo", () => {
+    const missing = valid();
+    delete missing.skills[0].repo;
+    assert.match(errorsFor(missing).join("\n"), /skills\[0\]: needs `name`, `repo`, `path` and `pin`/);
+
+    const escaping = valid();
+    escaping.skills[0].path = "../outside";
+    escaping.skills[0].repo = "https://github.com/example/skills";
+    const errors = errorsFor(escaping).join("\n");
+    assert.match(errors, /skills\[0\]\.path: "\.\.\/outside" is not a folder inside the repo/);
+    assert.match(errors, /skills\[0\]\.repo: .* is not a GitHub repo/);
+  });
+
   it("checks the name matches the kind and the version is semver", () => {
     const raw = valid();
     raw.name = "android";

@@ -5,7 +5,7 @@
 
 ## Scaffold
 
-`android create --name=<name> --application-id=<id> --namespace=<id> --min-sdk=<n> --output=<dir> empty-activity`, run non-interactively with `--no-metrics`. Requires Android CLI ≥ 1.1 and the SDK platform the template targets (37 at the time of writing); the module checks both before scaffolding. The CLI has no dry run, so the plan shown before scaffolding lists the command.
+`android create --name=<name> --application-id=<id> --namespace=<id> --min-sdk=<n> --output=<dir> empty-activity`, run non-interactively with `--no-metrics`. Requires Android CLI ≥ 1.1 and the SDK platform the template targets (37 at the time of writing; its package is `platforms/android-37.0`); the module checks both before scaffolding. The CLI has no dry run, so the plan shown before scaffolding lists the command.
 
 Checked with Android CLI 1.1.17205650 on 2026-12-12. The `empty-activity` template already provides: AGP 9 with built-in Kotlin, Kotlin 2.3, Gradle KTS, version catalog, Compose + Material 3, single activity, Navigation 3, ViewModel + repository, kotlinx.serialization, JUnit + coroutines-test, a Compose UI test. It is a single module, default minSdk 24.
 

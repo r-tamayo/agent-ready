@@ -24,7 +24,7 @@ capabilities:
       - id: koin
         label: "Koin"
         skills:
-          - { name: koin-setup, install: [echo, koin], pin: 0123456789abcdef0123456789abcdef01234567 }
+          - { name: koin-setup, repo: example/koin-skills, path: skills/koin-setup, pin: 0123456789abcdef0123456789abcdef01234567 }
       - { id: hilt, label: "Hilt" }
   - id: database
     tier: optional
@@ -40,7 +40,7 @@ scaffold:
   run: [example, create, "--name={{name}}", "--id={{package_id}}", "--min-sdk={{ min_sdk }}", "--output={{dir}}"]
 
 skills:
-  - { name: example-cli, install: [echo, cli], pin: 0123456789abcdef0123456789abcdef01234567 }
+  - { name: example-cli, repo: example/skills, path: tools/example-cli, pin: 0123456789abcdef0123456789abcdef01234567 }
 
 permissions: { deny: ["Read(local.properties)"], ask: [] }
 gitignore: [local.properties]

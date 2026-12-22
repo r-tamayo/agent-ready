@@ -8,7 +8,7 @@ import { describe, it } from "node:test";
 import { copyFiles } from "./merge.ts";
 import { readEntries } from "./settings.ts";
 import { writeRiskFile } from "./risk-tier.ts";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
@@ -96,11 +96,17 @@ describe("core template variables", () => {
 });
 
 describe("bundles", () => {
-  for (const name of ["docs-check", "risk-tier"]) {
+  for (const name of ["docs-check", "risk-tier", "install-skills"]) {
     it(`${name} bundle exists`, () => {
       assert.ok(existsSync(join(ROOT, `plugins/core/dist/${name}.js`)), "run npm run build");
     });
   }
+
+  it("install-skills bundle runs on its own", () => {
+    const result = spawnSync("node", [join(ROOT, "plugins/core/dist/install-skills.js")], { encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /error: --module is missing\. Fix:/);
+  });
 
   it("docs-check bundle runs on its own", () => {
     const project = mkdtempSync(join(tmpdir(), "bundle-"));

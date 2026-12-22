@@ -1,0 +1,130 @@
+# The Android stack (ADR 0010, 0012). Format: scripts/src/module.ts (ADR 0009).
+name: stack-android
+kind: stack
+label: Android (Kotlin, Compose)
+version: 0.1.0
+
+requires:
+  - check: android --version | grep -qE '^(1\.[1-9][0-9]*|[2-9][0-9]*)\.'
+    fix: "Install or update the Android CLI to 1.1 or newer: https://developer.android.com/tools/agents/android-cli"
+  - check: java -version 2>&1 | grep -qE 'version "(1[7-9]|[2-9][0-9])'
+    fix: "Install JDK 17 or newer and make it the default `java`"
+  # The template compiles against SDK 37; since 37 the package name has a minor version.
+  - check: test -d "$(android info sdk)/platforms/android-37.0"
+    fix: "Install the SDK platform: android sdk install platforms/android-37.0"
+
+questions:
+  - { id: name, ask: "App name?", example: "My App" }
+  - { id: package_id, ask: "Package id?", example: com.you.myapp }
+  - { id: min_sdk, ask: "Minimum Android SDK?", default: "26" }
+
+fixed:
+  - Kotlin, Gradle KTS, version catalog, AGP 9
+  - Jetpack Compose, Material 3, single activity, edge-to-edge
+  - Navigation 3, ViewModel, coroutines and Flow, kotlinx.serialization
+  - KSP only, never kapt
+  - detekt and ktlint
+  - JUnit, coroutines-test, Turbine, Compose UI test
+
+capabilities:
+  - id: structure
+    tier: choice
+    ask: "Project structure?"
+    options:
+      - { id: feature-modules, label: "Feature modules with convention plugins" }
+      - { id: single-module, label: "Single app module" }
+  - id: di
+    tier: choice
+    ask: "Dependency injection?"
+    options:
+      - id: koin
+        label: "Koin with its compiler plugin"
+        skills:
+          - name: koin-setup
+            repo: InsertKoinIO/koin-skills
+            path: plugin/skills/koin-setup
+            pin: c2943b7a2ac8f88bf876f4e4510a20d2b609a260
+      - { id: hilt, label: "Hilt" }
+  - id: database
+    tier: optional
+    ask: "Local database?"
+    options:
+      - { id: room, label: "Room 3" }
+      - { id: sqldelight, label: "SQLDelight" }
+      - { id: none, label: "None for now" }
+  - id: network
+    tier: optional
+    ask: "Network client?"
+    options:
+      - { id: ktor, label: "Ktor client" }
+      - { id: retrofit, label: "Retrofit" }
+      - { id: none, label: "None for now" }
+  - id: e2e
+    tier: choice
+    ask: "End-to-end tests?"
+    options:
+      - { id: maestro, label: "Maestro flows" }
+      - { id: compose-only, label: "Compose UI tests only" }
+  - id: background
+    tier: optional
+    ask: "Background work?"
+    options:
+      - { id: workmanager, label: "WorkManager" }
+      - { id: none, label: "None for now" }
+
+presets:
+  recommended:
+    structure: feature-modules
+    di: koin
+    database: room
+    network: ktor
+    e2e: maestro
+    background: none
+
+scaffold:
+  run:
+    - android
+    - --no-metrics
+    - create
+    - "--name={{name}}"
+    - "--application-id={{package_id}}"
+    - "--namespace={{package_id}}"
+    - "--min-sdk={{min_sdk}}"
+    - "--output={{dir}}"
+    - empty-activity
+
+skills:
+  - name: android-cli
+    repo: android/skills
+    path: devtools/android-cli
+    pin: a1a783a21d0ca76a5b2ff5d440d180fe3276a8c4
+  - name: navigation-3
+    repo: android/skills
+    path: navigation/navigation-3
+    pin: a1a783a21d0ca76a5b2ff5d440d180fe3276a8c4
+  - name: edge-to-edge
+    repo: android/skills
+    path: system/edge-to-edge
+    pin: ac4238481a4837fd6c8387f32116706293ee81a7
+  - name: testing-setup
+    repo: android/skills
+    path: testing/testing-setup
+    pin: 48e0ae4e0e4af65b8829527dee4d63b74fc1c557
+
+permissions:
+  deny: ["Read(local.properties)", "Read(keystore.properties)"]
+  ask: []
+
+gitignore: [local.properties, keystore.properties, "*.jks", "*.keystore"]
+
+risk:
+  high:
+    - "**/AndroidManifest.xml"
+    - "**/database/**"
+    - "**/proguard-rules.pro"
+    - "**/*.gradle.kts"
+    - "gradle/libs.versions.toml"
+  low:
+    - "**/src/test/**"
+    - "**/src/androidTest/**"
+    - "**/res/values*/strings.xml"
