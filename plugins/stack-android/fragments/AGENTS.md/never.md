@@ -1,0 +1,3 @@
+- Use kapt (KSP only), `SharedPreferences` (use DataStore) or `LiveData` (use `StateFlow`).
+- Write a dependency version outside `gradle/libs.versions.toml`.
+- Run `android init` or `android skills update`: they change skills beyond the reviewed ones.

@@ -1,0 +1,2 @@
+- New libraries or Gradle plugins, new manifest permissions, raising the min SDK.
+- Adding a skill with `android skills add --project=. --agent=claude <skill>`. Useful when the work calls for it: `adaptive`, `jetpack-compose-performance`, `r8-analyzer`, `play-policy-insights`, `android-permissions-security`, `android-intent-security`, `anr-audit-and-fix`, `android-profiler`, `camerax`.

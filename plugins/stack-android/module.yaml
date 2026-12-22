@@ -12,6 +12,9 @@ requires:
   # The template compiles against SDK 37; since 37 the package name has a minor version.
   - check: test -d "$(android info sdk)/platforms/android-37.0"
     fix: "Install the SDK platform: android sdk install platforms/android-37.0"
+  # Formats each edited file; starting Gradle for that would be too slow.
+  - check: ktlint --version
+    fix: "Install ktlint: brew install ktlint"
 
 questions:
   - { id: name, ask: "App name?", example: "My App" }
@@ -112,7 +115,7 @@ skills:
     pin: 48e0ae4e0e4af65b8829527dee4d63b74fc1c557
 
 permissions:
-  deny: ["Read(local.properties)", "Read(keystore.properties)"]
+  deny: ["Read(local.properties)", "Read(keystore.properties)", "Bash(./gradlew *publish*)"]
   ask: []
 
 gitignore: [local.properties, keystore.properties, "*.jks", "*.keystore"]

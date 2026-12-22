@@ -1,0 +1,6 @@
+# The runner image already has the Android SDK, including platform 37.0.
+- uses: actions/setup-java@v6
+  with:
+    distribution: temurin
+    java-version: 17
+    cache: gradle

@@ -1,0 +1,2 @@
+- `gradle/libs.versions.toml`: every library and plugin version.
+- `.claude/skills/`: official skills, pinned to a reviewed version. Don't edit or update them by hand.

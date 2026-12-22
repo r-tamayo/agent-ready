@@ -1,0 +1,3 @@
+- `./gradlew :app:testDebugUnitTest --tests "*.SomeViewModelTest"`: run one test class (use its own module in place of `:app`).
+- `./gradlew :app:assembleDebug`, then `android run --apks=app/build/outputs/apk/debug/app-debug.apk`: build and launch on the connected device or emulator.
+- `android docs search "<topic>"`: official, current Android docs. Use it before relying on memory for an API.
