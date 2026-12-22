@@ -35,7 +35,7 @@ Anything that needs an **external account or keys** (backend, auth, crash report
 
 - The interview collects answers (in Claude Code as multiple-choice questions) and maps them to the official CLI's **flags**, run non-interactively. Agents can't reliably drive interactive prompts.
 - Whatever an official tool can add (e.g. `sv add drizzle`), it adds.
-- Whatever no official tool adds is written by the agent in a **foundation step**: `/new-project` writes `docs/specs/foundation.md` from the answers, and the agent implements it like any feature (checks, reviewer, own commit). Scripts never write app code; this repo holds knowledge and checks, not code templates that rot.
+- Whatever no official tool adds is written by the agent in a **foundation step**: `/new-project` writes `docs/specs/foundation.md` from the answers, and the agent implements it like any feature (checks, reviewer, own commit). The spec has a common frame plus one step from the module and one from each chosen option (their `foundation.md`), each with its own acceptance items. It is written once and never regenerated, since the agent ticks it off. Scripts never write app code; this repo holds knowledge and checks, not code templates that rot.
 
 Commits of a new project: official scaffold → harness → foundation → first feature.
 

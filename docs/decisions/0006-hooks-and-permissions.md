@@ -40,5 +40,5 @@ stop-until-green guards: runs only if code changed since the last green run; all
 
 ## Open
 
-- `check.sh --fast` must stay fast. If it takes over ~1 minute on Android, shrink it or move stop-until-green to CI only. Measured when the Android module is built.
+- `check.sh --fast` must stay fast. If it takes over ~1 minute on Android, shrink it or move stop-until-green to CI only. Measured on the small trial app (2026-12-22, 10-core Mac, Gradle already running): 3 to 6 seconds. Measure again on a real app.
 - Exact permission-rule and hook syntax is checked against the Claude Code docs at build time.

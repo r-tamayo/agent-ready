@@ -34,6 +34,12 @@ Backend is not a setup choice; it comes with `/add backend` (0009).
 
 Splits the template into feature modules with convention plugins, wires Koin, Room 3 and Ktor, adds detekt, ktlint, Turbine and a Maestro smoke flow, and updates library versions to current stable.
 
+Carried out by hand on a real template app on 2026-12-22 (Gradle 9.9.4, AGP 9.5.3, Kotlin 2.4.20, Koin 4.2.2 with compiler plugin 1.2.4, Room 3.0.3, Ktor 3.6.3). What it changed here:
+
+- **`kotlin.incremental=false` with Koin.** Otherwise a removed definition isn't noticed until a clean build. The trial app is small, so the cost in a large one is unknown.
+- **R8 is on from the start** in release builds; the template has it off.
+- The steps for the other options (single module, Hilt, SQLDelight, Retrofit, Compose UI tests only, WorkManager) have not been carried out yet.
+
 ## Why
 
 - **Koin:** simple, Kotlin-first and multiplatform; its compiler plugin (2026) removed its main weakness, runtime-only graph errors. Annotations rather than the DSL, as Koin's own setup skill recommends for new projects: definitions are discovered across Gradle modules. Hilt stays available as the official Google option.

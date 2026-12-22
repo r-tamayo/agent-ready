@@ -118,7 +118,7 @@ permissions:
   deny: ["Read(local.properties)", "Read(keystore.properties)", "Bash(./gradlew *publish*)"]
   ask: []
 
-gitignore: [local.properties, keystore.properties, "*.jks", "*.keystore"]
+gitignore: [build/, .kotlin/, local.properties, keystore.properties, "*.jks", "*.keystore"]
 
 risk:
   high:
